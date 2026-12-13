@@ -31,9 +31,9 @@
     <link rel="preload" as="image" href="sobre-poster.jpg">
     <link rel="preload" as="image" href="foto0.jpg">
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="ccs-2.css?v=20261009-01">
+    <link rel="stylesheet" href="ccs-2.css?v=20261213-01">
 </head>
-<body class="intro-active">
+<body class="intro-active" data-iv-evento="boda-champan-3" data-iv-fecha="2026-12-31T10:00:00-04:00">
     <!-- Intro: sobre animado. Se toca para abrir; al terminar entra a la invitación -->
     <div id="intro" class="intro" role="button" tabindex="0" aria-label="Toca para abrir la invitación">
         <video id="introVideo" class="intro-video" src="sobre.mp4" poster="sobre-poster.jpg"
@@ -104,7 +104,8 @@
                 </div>
             </section>
 
-            <!-- Saludo para invitados (visible solo si la URL trae ?invitados= o ?familia=) -->
+            <!-- Invitados: con el enlace personal (?i=CÓDIGO) salen los nombres del panel.
+                 También acepta los enlaces viejos ?invitados= o ?familia= -->
             <section id="guestSection" class="layer guest-section" style="display:none;">
                 <div class="layer-inner">
                     <div id="guestBadge" class="guest-badge">0</div>
@@ -227,7 +228,7 @@
                 </div>
             </section>
 
-            <!-- Confirmación (Google Form) -->
+            <!-- Confirmación (panel de Invitavale) -->
             <section class="layer rsvp-section">
                 <div class="layer-inner rsvp-container">
                     <h2 class="section-title">Confirma tu asistencia</h2>
@@ -265,8 +266,8 @@
                         <circle cx="88" cy="90" r="15" fill="url(#gfOro)" stroke="#fffdf8" stroke-width="3"/>
                         <path d="M81.5 90.5l4.6 4.6 8.4-9.2" fill="none" stroke="#fffdf8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
-                    <p class="rsvp-text">Completa el formulario para confirmarnos tu presencia.</p>
-                    <button class="btn-wedding">Confirmar asistencia</button>
+                    <div id="iv-rsvp" data-placeholder="Déjale un mensaje a los novios (opcional)"
+                         data-gracias="¡Gracias por confirmar!" data-gracias-no="Gracias por avisarnos"></div>
                 </div>
             </section>
 
@@ -285,6 +286,7 @@
         <div id="toastContent"></div>
     </div>
 
-    <script src="java2.js?v=20261009-01"></script>
+    <script src="https://invitavale.com/Administraci-n/assets/invitavale-rsvp.js" defer></script>
+    <script src="java2.js?v=20261213-01"></script>
 </body>
 </html>

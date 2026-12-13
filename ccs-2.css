@@ -632,6 +632,27 @@ body.intro-done .intro-sparkles { display: none; }
 .guest-name.color-3 { background: hsl(var(--accent-dark) / 0.1); }
 .guest-name.color-4 { background: hsl(var(--accent) / 0.2); }
 
+.guest-name--vacio {
+    font-style: italic;
+    font-weight: 500;
+    color: hsl(var(--ink) / 0.55);
+    background: transparent !important;
+    border: 1px dashed hsl(var(--accent) / 0.6);
+}
+
+/* Confirmación del panel de Invitavale (invitavale-rsvp.js) */
+#iv-rsvp {
+    --iv-acento: hsl(var(--accent-dark));
+    --iv-suave: hsl(var(--ink) / 0.65);
+    --iv-borde: hsl(var(--accent) / 0.35);
+    --iv-fondo: #fffdf8;
+    --iv-radio: 12px;
+    margin-top: 1.25rem;
+}
+#iv-rsvp .iv-hola { font-family: var(--font-display); font-weight: 600; font-size: 1.6rem; }
+#iv-rsvp .iv-per .iv-n { font-family: var(--font-display); font-size: 1.15rem; }
+#iv-rsvp .iv-btn { letter-spacing: .04em; }
+
 .guest-closing {
     margin-top: 1.5rem;
     color: hsl(var(--ink) / 0.72);

@@ -48,6 +48,13 @@ function initializeGuestGreeting() {
         names = [`Familia ${familiaParam.trim()}`];
     }
 
+    // Enlace personal del panel (?i=CÓDIGO): los nombres vienen de Invitavale
+    if (params.get('i') && window.InvitavaleRSVP) {
+        InvitavaleRSVP.listo.then(pintarInvitadosPanel);
+        document.addEventListener('invitavale:respondido', pintarInvitadosPanel);
+        return;
+    }
+
     if (names.length === 0) return;
 
     // Badge con el total de invitados
@@ -75,6 +82,30 @@ function initializeGuestGreeting() {
     });
 
     section.style.display = 'block';
+}
+
+// Nombres del panel de Invitavale debajo de la cuenta regresiva: los que puso el
+// anfitrión, los que escribió el invitado y "Acompañante" en los lugares sin nombre.
+function pintarInvitadosPanel() {
+    const g = window.InvitavaleRSVP && InvitavaleRSVP.invitado;
+    const section = document.getElementById('guestSection');
+    if (!g || !section) return;
+    const personas = InvitavaleRSVP.personas();
+    document.getElementById('guestBadge').textContent = g.pases;
+    const subtitle = document.getElementById('guestSubtitle');
+    subtitle.textContent = g.pases === 1 ? 'Invitación para 1 persona' : `Invitación para ${g.pases} personas`;
+    subtitle.style.display = 'block';
+    const greeting = document.getElementById('guestGreeting');
+    greeting.innerHTML = '';
+    personas.forEach((p, index) => {
+        const nameSpan = document.createElement('span');
+        nameSpan.className = `guest-name color-${(index % 4) + 1}` + (p.vacio ? ' guest-name--vacio' : '');
+        nameSpan.textContent = p.vacio ? 'Acompañante' : p.nombre;
+        greeting.appendChild(nameSpan);
+    });
+    const estabaOculta = section.style.display === 'none';
+    section.style.display = 'block';
+    if (estabaOculta) initializeLayers();
 }
 
 // Capas alternadas: a las secciones visibles (sin contar el footer) les
